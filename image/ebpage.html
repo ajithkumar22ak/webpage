@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Google Clone</title>
+ 
+
+  <link rel="stylesheet" href="sal.css">
+  <!-- Connect external CSS file -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Faster connection to Google Fonts -->
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Faster font loading -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Import Poppins font -->
+
+</head>
+
+<body>
+<!-- Visible content starts -->
+
+  <!-- ================= BACKGROUND VIDEO ================= -->
+
+  <video autoplay muted loop playsinline class="bg-video">
+  <!-- Background video -->
+  <!-- autoplay = video auto play -->
+  <!-- muted = no sound -->
+  <!-- loop = repeat continuously -->
+  <!-- playsinline = mobile fullscreen avoid -->
+
+    <source src="love.mp4" type="video/mp4">
+    <!-- Video file location -->
+
+  </video>
+
+  <div class="overlay"></div>
+  <!-- Dark transparent layer over video -->
+
+
+
+  <!-- ================= HEADER SECTION ================= -->
+
+  <header>
+  <!-- Top navigation bar -->
+
+    <div class="left-nav">
+    <!-- Left side navigation -->
+
+      <a href="#">About</a>
+      <!-- About link -->
+
+      <a href="#">Store</a>
+      <!-- Store link -->
+
+    </div>
+
+    <div class="right-nav">
+    <!-- Right side navigation -->
+
+      <a href="#">Gmail</a>
+      <!-- Gmail link -->
+
+      <a href="#">Images</a>
+      <!-- Images link -->
+
+      <button class="apps-btn">
+        ⠿
+      </button>
+      <!-- Google apps menu button -->
+
+      <img src="https://i.pravatar.cc/100"
+           alt="profile"
+           class="profile">
+      <!-- User profile image -->
+
+    </div>
+
+  </header>
+
+
+
+  <!-- ================= MAIN CONTENT ================= -->
+
+  <main>
+
+    <!-- ================= GOOGLE LOGO ================= -->
+
+    <h1 class="logo">
+    <!-- Main Google logo -->
+
+      <span class="blue">G</span>
+      <!-- Blue G -->
+
+      <span class="red">o</span>
+      <!-- Red o -->
+
+      <span class="yellow">o</span>
+      <!-- Yellow o -->
+
+      <span class="blue">g</span>
+      <!-- Blue g -->
+
+      <span class="green">l</span>
+      <!-- Green l -->
+
+      <span class="red">e</span>
+      <!-- Red e -->
+
+    </h1>
+
+
+
+    <!-- ================= SEARCH BOX ================= -->
+
+    <form class="search-box"
+          action="https://www.google.com/search"
+          method="GET">
+    <!-- Search form -->
+    <!-- action = send search data to Google -->
+    <!-- method GET = data visible in URL -->
+
+      <span class="search-icon">🔍</span>
+      <!-- Search icon -->
+
+      <input type="text"
+             name="q"
+             placeholder="Search Google or type a URL">
+      <!-- Input field -->
+      <!-- name=q important for Google search -->
+
+      <div class="search-right">
+      <!-- Right side icons -->
+
+        <span>🎤</span>
+        <!-- Voice search icon -->
+
+        <span>📷</span>
+        <!-- Image search icon -->
+
+      </div>
+
+    </form>
+
+
+
+    <!-- ================= BUTTONS ================= -->
+
+    <div class="buttons">
+    <!-- Button container -->
+
+      <button>Google Search</button>
+      <!-- Search button -->
+
+      <button>I'm Feeling Lucky</button>
+      <!-- Lucky button -->
+
+    </div>
+
+
+
+    <!-- ================= SHORTCUTS ================= -->
+
+    <div class="shortcuts">
+    <!-- Shortcut apps section -->
+
+
+
+      <!-- YouTube Shortcut -->
+
+      <a href="https://www.youtube.com"
+         target="_blank"
+         class="shortcut">
+
+        <div class="icon youtube">▶</div>
+        <!-- YouTube icon -->
+
+        <p>YouTube</p>
+        <!-- Shortcut name -->
+
+      </a>
+
+
+
+      <!-- ChatGPT Shortcut -->
+
+      <a href="https://chat.openai.com"
+         target="_blank"
+         class="shortcut">
+
+        <div class="icon chatgpt">◎</div>
+
+        <p>ChatGPT</p>
+
+      </a>
+
+
+
+      <!-- WhatsApp Shortcut -->
+
+      <a href="https://web.whatsapp.com"
+         target="_blank"
+         class="shortcut">
+
+        <div class="icon whatsapp">💬</div>
+
+        <p>WhatsApp</p>
+
+      </a>
+
+
+
+      <!-- GitHub Shortcut -->
+
+      <a href="https://github.com"
+         target="_blank"
+         class="shortcut">
+
+        <div class="icon github">⌘</div>
+
+        <p>GitHub</p>
+
+      </a>
+
+
+
+      <!-- Instagram Shortcut -->
+
+      <a href="https://www.instagram.com"
+         target="_blank"
+         class="shortcut">
+
+        <div><i class="fa-brands fa-instagram"></i></div>
+        <p>Insta
+            💖
+        </p>
+
+      </a>
+
+
+
+      <!-- LinkedIn Shortcut -->
+
+      <a href="https://www.linkedin.com"
+         target="_blank"
+         class="shortcut">
+
+        <div class="icon linkedin">lin</div>
+
+        <p>LinkedIn</p>
+
+      </a>
+
+
+
+      <!-- Gmail Shortcut -->
+
+      <a href="https://gmail.com"
+         target="_blank"
+         class="shortcut">
+
+        <div class="icon gmail">G</div>
+
+        <p>Gmail</p>
+        <!-- Here text should be Gmail not Instagram -->
+
+      </a>
+
+
+
+      <!-- Add Shortcut -->
+
+      <a href="#"
+         class="shortcut">
+
+        <div class="icon more">+</div>
+
+        <p>Add Shortcut</p>
+
+      </a>
+
+    </div>
+
+  </main>
+
+
+
+  <!-- ================= FOOTER ================= -->
+
+
+</body>
+</html>

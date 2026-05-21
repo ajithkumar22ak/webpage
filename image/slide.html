@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sliding Task Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:#0f172a;
+      color:white;
+      overflow:hidden;
+    }
+
+    .container{
+      display:flex;
+      min-height:100vh;
+    }
+
+    .sidebar{
+      width:270px;
+      background:#111827;
+      padding:28px 18px;
+      border-right:1px solid rgba(255,255,255,0.1);
+      overflow-y:auto;
+    }
+
+    .sidebar h2{
+      color:#38bdf8;
+      font-size:27px;
+      margin-bottom:26px;
+    }
+
+    .menu-title{
+      color:#94a3b8;
+      font-size:13px;
+      font-weight:bold;
+      letter-spacing:.08em;
+      margin:22px 12px 10px;
+      text-transform:uppercase;
+    }
+
+    .sidebar ul{
+      list-style:none;
+    }
+
+    .sidebar li{
+      margin-bottom:8px;
+    }
+
+    .sidebar a{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:#e2e8f0;
+      text-decoration:none;
+      font-size:16px;
+      padding:12px;
+      border-radius:8px;
+      transition:.25s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active{
+      background:#38bdf8;
+      color:#0f172a;
+      transform:translateX(5px);
+    }
+
+    .main{
+      flex:1;
+      min-width:0;
+      padding:32px;
+      overflow:hidden;
+    }
+
+    .top h1{
+      font-size:34px;
+      margin-bottom:10px;
+    }
+
+    .top p{
+      max-width:760px;
+      color:#cbd5e1;
+      line-height:1.7;
+      margin-bottom:28px;
+    }
+
+    .slider-container{
+      width:100%;
+      overflow:hidden;
+      padding:18px 0 28px;
+      position:relative;
+    }
+
+    .slider-container::before,
+    .slider-container::after{
+      content:"";
+      position:absolute;
+      top:0;
+      width:80px;
+      height:100%;
+      z-index:2;
+      pointer-events:none;
+    }
+
+    .slider-container::before{
+      left:0;
+      background:linear-gradient(90deg,#0f172a,rgba(15,23,42,0));
+    }
+
+    .slider-container::after{
+      right:0;
+      background:linear-gradient(270deg,#0f172a,rgba(15,23,42,0));
+    }
+
+    .slider{
+      display:flex;
+      gap:24px;
+      width:max-content;
+      animation:slideTasks 34s linear infinite;
+    }
+
+    .slider:hover{
+      animation-play-state:paused;
+    }
+
+    @keyframes slideTasks{
+      from{
+        transform:translateX(0);
+      }
+
+      to{
+        transform:translateX(-50%);
+      }
+    }
+
+    .task-card{
+      width:320px;
+      height:420px;
+      flex:0 0 auto;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      color:white;
+      text-decoration:none;
+      background:#1e293b;
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:8px;
+      box-shadow:0 14px 30px rgba(0,0,0,.35);
+      transition:.3s;
+    }
+
+    .task-card:hover{
+      transform:translateY(-8px);
+      border-color:#38bdf8;
+      box-shadow:0 18px 36px rgba(56,189,248,.18);
+    }
+
+    .task-image{
+      height:190px;
+      position:relative;
+      overflow:hidden;
+      background:#111827;
+    }
+
+    .task-image img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+      transition:.35s;
+    }
+
+    .task-card:hover img{
+      transform:scale(1.07);
+    }
+
+    .task-image::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,rgba(15,23,42,0),rgba(15,23,42,.65));
+    }
+
+    .task-icon{
+      position:absolute;
+      right:18px;
+      bottom:16px;
+      z-index:1;
+      width:48px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      color:#0f172a;
+      background:#38bdf8;
+      font-size:22px;
+    }
+
+    .task-content{
+      min-height:0;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      padding:22px;
+    }
+
+    .task-content small{
+      color:#38bdf8;
+      font-weight:bold;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+
+    .task-content h2{
+      font-size:24px;
+      margin-bottom:12px;
+    }
+
+    .task-content p{
+      color:#cbd5e1;
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    .open-btn{
+      margin-top:auto;
+      width:max-content;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 15px;
+      border-radius:6px;
+      background:white;
+      color:#0f172a;
+      font-size:14px;
+      font-weight:bold;
+    }
+
+    .quick-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+      gap:14px;
+      margin-top:8px;
+    }
+
+    .quick-link{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-height:58px;
+      padding:14px;
+      border-radius:8px;
+      background:#1e293b;
+      color:#e2e8f0;
+      text-decoration:none;
+      transition:.25s;
+    }
+
+    .quick-link:hover{
+      background:#38bdf8;
+      color:#0f172a;
+      transform:translateY(-4px);
+    }
+
+    @media(max-width:850px){
+      body{
+        overflow:auto;
+      }
+
+      .container{
+        flex-direction:column;
+      }
+
+      .sidebar{
+        width:100%;
+        max-height:250px;
+      }
+
+      .main{
+        padding:24px 16px;
+      }
+
+      .top h1{
+        font-size:28px;
+      }
+
+      .task-card{
+        width:280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Task Menu</h2>
+
+      <p class="menu-title">All Tasks</p>
+      <ul>
+        <li><a class="active" href="slide.html"><i class="fa-solid fa-table-columns"></i> Sliding Dashboard</a></li>
+        <li><a href="task1.html"><i class="fa-solid fa-house"></i> Task 1 - Home</a></li>
+        <li><a href="task2.html"><i class="fa-solid fa-right-to-bracket"></i> Task 2 - Login</a></li>
+        <li><a href="task4.html"><i class="fa-solid fa-user"></i> Task 4 - Profile</a></li>
+        <li><a href="task5.html"><i class="fa-solid fa-graduation-cap"></i> Task 5 - Marks</a></li>
+        <li><a href="task6.html"><i class="fa-solid fa-address-card"></i> Task 6 - Form</a></li>
+        <li><a href="task7.html"><i class="fa-solid fa-bars"></i> Task 7 - Menu</a></li>
+      </ul>
+
+      <p class="menu-title">More Pages</p>
+      <ul>
+        <li><a href="port.html"><i class="fa-solid fa-briefcase"></i> Portfolio</a></li>
+        <li><a href="das.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="home.html"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+        <li><a href="login.html"><i class="fa-solid fa-lock"></i> Login Page</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <section class="top">
+        <h1>All Tasks Sliding Cards</h1>
+        <p>
+          Menu la ellaa tasks um irukku. Keela cards la output image preview mathiri show agum;
+          card click panna antha task page open agum. Slider mela mouse vecha pause agum.
+        </p>
+      </section>
+
+      <section class="slider-container" aria-label="Sliding task cards">
+        <div class="slider">
+          <a href="task1.html" class="task-card">
+            <div class="task-image">
+              <img src="tree.jpg" alt="Task 1 Home output">
+              <span class="task-icon"><i class="fa-solid fa-house"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 1</small>
+              <h2>Home Page</h2>
+              <p>Basic profile home page with simple HTML content.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task2.html" class="task-card">
+            <div class="task-image">
+              <img src="Love Wallpaper.jpg" alt="Task 2 Login output">
+              <span class="task-icon"><i class="fa-solid fa-right-to-bracket"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 2</small>
+              <h2>Login Page</h2>
+              <p>Login screen with username, password and account links.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task4.html" class="task-card">
+            <div class="task-image">
+              <img src="ak.jpeg" alt="Task 4 Portfolio output">
+              <span class="task-icon"><i class="fa-solid fa-user"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 4</small>
+              <h2>Portfolio Details</h2>
+              <p>Skills and daily routine card layout for personal details.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task5.html" class="task-card">
+            <div class="task-image">
+              <img src="chris.jpg" alt="Task 5 Marks output">
+              <span class="task-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 5</small>
+              <h2>Marks Table</h2>
+              <p>Student marks, grades and details shown in table format.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task6.html" class="task-card">
+            <div class="task-image">
+              <img src="cat.jpg" alt="Task 6 Form output">
+              <span class="task-icon"><i class="fa-solid fa-address-card"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 6</small>
+              <h2>Form Page</h2>
+              <p>Contact style form with inputs, radio buttons and textarea.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task7.html" class="task-card">
+            <div class="task-image">
+              <img src="133982157661381333.jpg" alt="Task 7 Menu output">
+              <span class="task-icon"><i class="fa-solid fa-bars"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 7</small>
+              <h2>Navigation Menu</h2>
+              <p>Website header and navigation links for task pages.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="port.html" class="task-card">
+            <div class="task-image">
+              <img src="ak.jpeg" alt="Portfolio output">
+              <span class="task-icon"><i class="fa-solid fa-briefcase"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Portfolio</small>
+              <h2>Ajith Portfolio</h2>
+              <p>Modern portfolio page with hero, skills and contact sections.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="das.html" class="task-card">
+            <div class="task-image">
+              <img src="tree.jpg" alt="Dashboard output">
+              <span class="task-icon"><i class="fa-solid fa-chart-line"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Dashboard</small>
+              <h2>Edu Dashboard</h2>
+              <p>Dashboard page with cards, chart area and recent activity.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="home.html" class="task-card">
+            <div class="task-image">
+              <img src="Love Wallpaper.jpg" alt="Register output">
+              <span class="task-icon"><i class="fa-solid fa-user-plus"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Register</small>
+              <h2>Register Page</h2>
+              <p>Animated registration screen with video background.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task1.html" class="task-card">
+            <div class="task-image">
+              <img src="tree.jpg" alt="Task 1 Home output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-house"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 1</small>
+              <h2>Home Page</h2>
+              <p>Basic profile home page with simple HTML content.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task2.html" class="task-card">
+            <div class="task-image">
+              <img src="Love Wallpaper.jpg" alt="Task 2 Login output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-right-to-bracket"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 2</small>
+              <h2>Login Page</h2>
+              <p>Login screen with username, password and account links.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task4.html" class="task-card">
+            <div class="task-image">
+              <img src="ak.jpeg" alt="Task 4 Portfolio output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-user"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 4</small>
+              <h2>Portfolio Details</h2>
+              <p>Skills and daily routine card layout for personal details.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task5.html" class="task-card">
+            <div class="task-image">
+              <img src="chris.jpg" alt="Task 5 Marks output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 5</small>
+              <h2>Marks Table</h2>
+              <p>Student marks, grades and details shown in table format.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task6.html" class="task-card">
+            <div class="task-image">
+              <img src="cat.jpg" alt="Task 6 Form output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-address-card"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 6</small>
+              <h2>Form Page</h2>
+              <p>Contact style form with inputs, radio buttons and textarea.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="task7.html" class="task-card">
+            <div class="task-image">
+              <img src="133982157661381333.jpg" alt="Task 7 Menu output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-bars"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Task 7</small>
+              <h2>Navigation Menu</h2>
+              <p>Website header and navigation links for task pages.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="port.html" class="task-card">
+            <div class="task-image">
+              <img src="ak.jpeg" alt="Portfolio output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-briefcase"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Portfolio</small>
+              <h2>Ajith Portfolio</h2>
+              <p>Modern portfolio page with hero, skills and contact sections.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="das.html" class="task-card">
+            <div class="task-image">
+              <img src="tree.jpg" alt="Dashboard output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-chart-line"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Dashboard</small>
+              <h2>Edu Dashboard</h2>
+              <p>Dashboard page with cards, chart area and recent activity.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="home.html" class="task-card">
+            <div class="task-image">
+              <img src="Love Wallpaper.jpg" alt="Register output duplicate">
+              <span class="task-icon"><i class="fa-solid fa-user-plus"></i></span>
+            </div>
+            <div class="task-content">
+              <small>Register</small>
+              <h2>Register Page</h2>
+              <p>Animated registration screen with video background.</p>
+              <span class="open-btn">Open <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="quick-grid" aria-label="Quick task links">
+        <a class="quick-link" href="task1.html"><i class="fa-solid fa-house"></i> Task 1</a>
+        <a class="quick-link" href="task2.html"><i class="fa-solid fa-right-to-bracket"></i> Task 2</a>
+        <a class="quick-link" href="task4.html"><i class="fa-solid fa-user"></i> Task 4</a>
+        <a class="quick-link" href="task5.html"><i class="fa-solid fa-graduation-cap"></i> Task 5</a>
+        <a class="quick-link" href="task6.html"><i class="fa-solid fa-address-card"></i> Task 6</a>
+        <a class="quick-link" href="task7.html"><i class="fa-solid fa-bars"></i> Task 7</a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

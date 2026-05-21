@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Page</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            position:relative;
+        }
+
+        /* Background Video */
+
+        .bg-video{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            z-index:-2;
+        }
+
+        /* Dark Overlay */
+
+        .overlay{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.45);
+            z-index:-1;
+        }
+
+        /* Register Box */
+
+        .register-box{
+
+            width:380px;
+
+            padding:40px;
+
+            border-radius:25px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(12px);
+
+            box-shadow:
+            0 0 25px rgba(255,255,255,0.3);
+
+            text-align:center;
+
+            animation:zoomIn 1s ease;
+        }
+
+        /* Zoom Animation */
+
+        @keyframes zoomIn{
+
+            from{
+                transform:scale(0.5);
+                opacity:0;
+            }
+
+            to{
+                transform:scale(1);
+                opacity:1;
+            }
+        }
+
+        h1{
+
+            color:white;
+
+            margin-bottom:10px;
+
+            font-size:40px;
+
+            animation:glow 2s infinite alternate;
+        }
+
+        @keyframes glow{
+
+            from{
+                text-shadow:0 0 10px white;
+            }
+
+            to{
+                text-shadow:
+                0 0 20px cyan,
+                0 0 40px white;
+            }
+        }
+
+        p{
+            color:#eee;
+            margin-bottom:25px;
+        }
+
+        /* Input Box */
+
+        .input-box{
+
+            position:relative;
+
+            margin:20px 0;
+        }
+
+        .input-box input{
+
+            width:100%;
+
+            padding:15px 15px 15px 50px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:40px;
+
+            background:rgba(255,255,255,0.2);
+
+            color:white;
+
+            font-size:16px;
+        }
+
+        .input-box input::placeholder{
+            color:#eee;
+        }
+
+        /* Icons */
+
+        .input-box i{
+
+            position:absolute;
+
+            left:18px;
+
+            top:50%;
+
+            transform:translateY(-50%);
+
+            color:white;
+
+            font-size:18px;
+        }
+
+        /* Button */
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:40px;
+
+            background:
+            linear-gradient(
+                45deg,
+                #00c6ff,
+                #ff0080
+            );
+
+            color:white;
+
+            font-size:18px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.4s;
+
+            margin-top:10px;
+        }
+
+        button:hover{
+
+            transform:scale(1.08);
+
+            box-shadow:
+            0 0 20px cyan,
+            0 0 40px deeppink;
+        }
+
+        /* Login Link */
+
+        .login-link{
+
+            margin-top:20px;
+
+            color:white;
+        }
+
+        .login-link a{
+
+            color:cyan;
+
+            text-decoration:none;
+
+            font-weight:bold;
+        }
+
+        .login-link a:hover{
+            text-decoration:underline;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Background Video -->
+    <video autoplay muted loop class="bg-video">
+
+        <!-- Video Path -->
+        <source src="love.mp4" type="video/mp4">
+
+    </video>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Register Box -->
+    <div class="register-box">
+
+        <h1>Register 🚀</h1>
+
+        <p>Create your new account</p>
+
+        <!-- Name -->
+        <div class="input-box">
+
+            <i class="fa-regular fa-user"></i>
+
+            <input type="text"
+                   placeholder="Enter Full Name"
+                   required>
+
+        </div>
+
+        <!-- Email -->
+        <div class="input-box">
+
+            <i class="fa-regular fa-envelope"></i>
+
+            <input type="email"
+                   placeholder="Enter Email"
+                   required>
+
+        </div>
+
+        <!-- Password -->
+        <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input type="password"
+                   placeholder="Enter Password"
+                   required>
+
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input type="password"
+                   placeholder="Confirm Password"
+                   required>
+
+        </div>
+
+        <!-- Button -->
+        <button onclick="showMessage()">
+            Register
+        </button>
+
+        <!-- Login Link -->
+        <div class="login-link">
+
+           
+    </div>
+
+    <script>
+
+        function showMessage(){
+
+            alert("✅ Registration Successful!");
+
+            window.location.href = "login.html";
+        }
+
+    </script>
+
+</body>
+</html>

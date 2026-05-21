@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0"/>
+
+  <title>College Portal Dashboard</title>
+
+  <!-- Google Font -->
+
+  <link rel="preconnect"
+  href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+  rel="stylesheet">
+
+  <!-- Font Awesome -->
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      overflow:hidden;
+      color:white;
+    }
+
+    .container{
+      display:flex;
+      height:100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+      width:260px;
+      background:#111827;
+      padding:25px;
+      border-right:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:40px;
+    }
+
+    .logo i{
+      font-size:30px;
+      color:#38bdf8;
+    }
+
+    .logo h2{
+      color:#38bdf8;
+      font-size:28px;
+    }
+
+    .menu{
+      list-style:none;
+    }
+
+    .menu li{
+      margin:18px 0;
+    }
+
+    .menu li a{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      text-decoration:none;
+      color:#e2e8f0;
+      padding:15px;
+      border-radius:12px;
+      transition:0.3s;
+      font-size:17px;
+    }
+
+    .menu li a:hover,
+    .active{
+      background:#38bdf8;
+      color:#0f172a !important;
+      transform:translateX(5px);
+    }
+
+    /* MAIN */
+
+    .main{
+      flex:1;
+      padding:25px;
+      overflow-y:auto;
+    }
+
+    /* TOPBAR */
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+    }
+
+    .search-box{
+      width:350px;
+      background:#1e293b;
+      border-radius:40px;
+      padding:12px 20px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .search-box input{
+      background:none;
+      border:none;
+      outline:none;
+      color:white;
+      width:100%;
+      font-size:15px;
+    }
+
+    .admin{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      background:#1e293b;
+      padding:10px 20px;
+      border-radius:40px;
+    }
+
+    .admin img{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid #38bdf8;
+    }
+
+    /* WELCOME */
+
+    .welcome{
+      background:linear-gradient(135deg,#38bdf8,#2563eb);
+      padding:35px;
+      border-radius:25px;
+      margin-bottom:30px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .welcome::before{
+      content:'';
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:rgba(255,255,255,0.1);
+      border-radius:50%;
+      top:-50px;
+      right:-50px;
+    }
+
+    .welcome h1{
+      font-size:38px;
+      margin-bottom:10px;
+    }
+
+    .welcome p{
+      color:#e0f2fe;
+      max-width:600px;
+      line-height:1.7;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      margin-bottom:30px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:25px;
+      border-radius:20px;
+      transition:0.4s;
+      box-shadow:0 5px 20px rgba(0,0,0,0.3);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card i{
+      font-size:40px;
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    .card h2{
+      font-size:35px;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      color:#cbd5e1;
+    }
+
+    /* CHART SECTION */
+
+    .chart-section{
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:25px;
+    }
+
+    .chart-box,
+    .activity-box{
+      background:#1e293b;
+      padding:25px;
+      border-radius:20px;
+    }
+
+    .chart-box h2,
+    .activity-box h2{
+      margin-bottom:25px;
+    }
+
+    .chart{
+      height:250px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-around;
+      gap:15px;
+    }
+
+    .bar{
+      width:55px;
+      background:linear-gradient(to top,#38bdf8,#60a5fa);
+      border-radius:10px 10px 0 0;
+      animation:grow 1s ease;
+    }
+
+    .bar1{height:90px;}
+    .bar2{height:170px;}
+    .bar3{height:120px;}
+    .bar4{height:200px;}
+    .bar5{height:140px;}
+
+    @keyframes grow{
+      from{
+        height:0;
+      }
+    }
+
+    /* ACTIVITY */
+
+    .activity{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .activity-item{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      background:#0f172a;
+      padding:15px;
+      border-radius:15px;
+    }
+
+    .activity-item i{
+      width:45px;
+      height:45px;
+      background:#38bdf8;
+      color:#0f172a;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      border-radius:50%;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px){
+
+      .chart-section{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:800px){
+
+      .sidebar{
+        display:none;
+      }
+
+      .search-box{
+        width:220px;
+      }
+
+      .welcome h1{
+        font-size:28px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+      <div class="logo">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <h2>EduPortal</h2>
+
+      </div>
+
+      <ul class="menu">
+
+        <li>
+          <a href="slide.html" class="active">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+          </a>
+        </li>
+
+        <li>
+          <a href="port.html">
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+            Students
+
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+
+            <i class="fa-solid fa-book"></i>
+
+            Courses
+
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Reports
+
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+
+            <i class="fa-solid fa-gear"></i>
+
+            Settings
+
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+      <!-- TOPBAR -->
+
+      <div class="topbar">
+
+        <div class="search-box">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input type="text"
+          placeholder="Search here...">
+
+        </div>
+
+        <div class="admin">
+
+          <img src="ak.jpeg" alt="admin">
+
+          <h4>Ajith Kumar</h4>
+
+        </div>
+
+      </div>
+
+      <!-- WELCOME -->
+
+      <div class="welcome">
+
+        <h1>Welcome Back, Ajith 👋</h1>
+
+        <p>
+          Manage students, monitor course progress,
+          check performance analytics and control
+          the entire educational portal dashboard.
+        </p>
+
+      </div>
+
+      <!-- CARDS -->
+
+      <div class="cards">
+
+        <div class="card">
+
+          <i class="fa-solid fa-user-graduate"></i>
+
+          <h2>248</h2>
+
+          <p>Total Students</p>
+
+        </div>
+
+        <div class="card">
+
+          <i class="fa-solid fa-book-open"></i>
+
+          <h2>12</h2>
+
+          <p>Active Courses</p>
+
+        </div>
+
+        <div class="card">
+
+          <i class="fa-solid fa-chart-column"></i>
+
+          <h2>94%</h2>
+
+          <p>Pass Percentage</p>
+
+        </div>
+
+        <div class="card">
+
+          <i class="fa-solid fa-award"></i>
+
+          <h2>18</h2>
+
+          <p>Top Rankers</p>
+
+        </div>
+
+      </div>
+
+      <!-- CHART + ACTIVITY -->
+
+      <div class="chart-section">
+
+        <!-- CHART -->
+
+        <div class="chart-box">
+
+          <h2>Student Performance</h2>
+
+          <div class="chart">
+
+            <div class="bar bar1"></div>
+
+            <div class="bar bar2"></div>
+
+            <div class="bar bar3"></div>
+
+            <div class="bar bar4"></div>
+
+            <div class="bar bar5"></div>
+
+          </div>
+
+        </div>
+
+        <!-- ACTIVITY -->
+
+        <div class="activity-box">
+
+          <h2>Recent Activity</h2>
+
+          <div class="activity">
+
+            <div class="activity-item">
+
+              <i class="fa-solid fa-user-plus"></i>
+
+              <div>
+
+                <h4>New Student Added</h4>
+
+                <p>2 mins ago</p>
+
+              </div>
+
+            </div>
+
+            <div class="activity-item">
+
+              <i class="fa-solid fa-file"></i>
+
+              <div>
+
+                <h4>Report Generated</h4>
+
+                <p>10 mins ago</p>
+
+              </div>
+
+            </div>
+
+            <div class="activity-item">
+
+              <i class="fa-solid fa-book"></i>
+
+              <div>
+
+                <h4>Course Updated</h4>
+
+                <p>30 mins ago</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
